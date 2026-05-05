@@ -1,0 +1,8 @@
+name: demo Workfloq
+on: workflow_dispatch
+jobs:
+  print:
+    runs-on: ubuntu-latest
+    steps:
+      - name: print to consol
+        run: echo Hello GitHub Action!
