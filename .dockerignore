@@ -1,0 +1,14 @@
+.env
+.git
+.pytest_cache
+.venv
+__pycache__
+*.pyc
+*.log
+*.out
+*.ehpk
+*-qr*.png
+addCodexAi/node_modules
+addCodexAi/dist
+deploy
+tests

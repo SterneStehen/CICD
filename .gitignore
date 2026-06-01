@@ -1,0 +1,24 @@
+# Secrets and local runtime state
+.env
+.env.*
+!.env.example
+deploy/k8s/secret.yaml
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+
+# Logs, QR pairing material, and packaged application output
+*.log
+*.out
+*-qr*.png
+*.ehpk
+
+# JavaScript build artifacts
+node_modules/
+dist/
+
+# Editor and operating-system files
+.DS_Store
+.idea/
+.vscode/
