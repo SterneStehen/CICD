@@ -1,0 +1,33 @@
+{
+  "package_id": "com.serg.addcodexai",
+  "edition": "202601",
+  "name": "Glass Agent Voice",
+  "version": "0.1.3",
+  "min_app_version": "2.0.0",
+  "min_sdk_version": "0.0.11",
+  "tagline": "Voice bridge to Codex on a private server",
+  "description": "Talk to Codex from Even G2 through a private Glass Agent server.",
+  "author": "Glass Agent contributors",
+  "entrypoint": "index.html",
+  "permissions": [
+    {
+      "name": "g2-microphone",
+      "desc": "Capture voice prompts from the glasses microphone."
+    },
+    {
+      "name": "phone-microphone",
+      "desc": "Allow simulator or fallback testing with the phone microphone."
+    },
+    {
+      "name": "network",
+      "desc": "Stream audio to the private Codex voice bridge and receive answers.",
+      "whitelist": [
+        "ws://example.invalid",
+        "http://example.invalid",
+        "wss://example.invalid",
+        "https://example.invalid"
+      ]
+    }
+  ],
+  "supported_languages": ["en"]
+}

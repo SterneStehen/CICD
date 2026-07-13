@@ -1,0 +1,21 @@
+{
+  "name": "addcodexai",
+  "version": "0.1.3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "pack": "npm run build && evenhub pack app.json dist -o addCodexAi.ehpk",
+    "qr": "evenhub qr"
+  },
+  "dependencies": {
+    "@evenrealities/even_hub_sdk": "^0.0.11"
+  },
+  "devDependencies": {
+    "@evenrealities/evenhub-cli": "^0.1.13",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1"
+  }
+}
