@@ -1,0 +1,106 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: glass-agent
+  labels:
+    app.kubernetes.io/name: glass-agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: glass-agent
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: glass-agent
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: glass-agent
+          image: glass-agent:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - secretRef:
+                name: glass-agent-env
+          env:
+            # Mirrors the paths used by docker-compose.yml.  The backing volumes
+            # are configured in storage.example.yaml for the target cluster.
+            - name: CODEX_CWD
+              value: /workspace
+            - name: CODEX_HOME
+              value: /codex-home
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 2Gi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          volumeMounts:
+            - name: workspace
+              mountPath: /workspace
+              readOnly: true
+            - name: codex-home
+              mountPath: /codex-home
+              readOnly: true
+            - name: codex-binary
+              mountPath: /usr/local/bin/codex
+              subPath: codex
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        # The claims are intentionally not created here.  Define them for the
+        # deployment environment (an example is provided) and review their
+        # contents: each gives the agent access to local source or credentials.
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: glass-agent-workspace
+        - name: codex-home
+          persistentVolumeClaim:
+            claimName: glass-agent-codex-home
+        - name: codex-binary
+          persistentVolumeClaim:
+            claimName: glass-agent-codex-binary
+        - name: tmp
+          emptyDir:
+            medium: Memory
+            sizeLimit: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: glass-agent
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: glass-agent
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

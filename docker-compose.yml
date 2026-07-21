@@ -1,0 +1,19 @@
+services:
+  glass-agent:
+    build: .
+    env_file:
+      - .env
+    environment:
+      CODEX_CWD: /workspace
+      CODEX_HOME: /codex-home
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - .:/workspace:ro
+      - ${CODEX_CONFIG_DIR:?Set CODEX_CONFIG_DIR to your Codex home}:/codex-home:ro
+      - ${CODEX_BINARY_HOST:?Set CODEX_BINARY_HOST to the Codex executable}:/usr/local/bin/codex:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    restart: unless-stopped
+

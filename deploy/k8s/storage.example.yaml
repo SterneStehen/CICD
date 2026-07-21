@@ -1,0 +1,83 @@
+# Example claims for a single-node/private cluster. Do not apply unchanged to a
+# multi-node cluster: the agent, its workspace, Codex credentials, and binary
+# must be available on the same node. Replace hostPath with your CSI-backed
+# PersistentVolumes when deploying outside a private single-node environment.
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: glass-agent-workspace
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes: [ReadOnlyMany]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  hostPath:
+    path: /absolute/path/to/glass-agent-workspace
+    type: Directory
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: glass-agent-workspace
+spec:
+  accessModes: [ReadOnlyMany]
+  storageClassName: ""
+  volumeName: glass-agent-workspace
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: glass-agent-codex-home
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes: [ReadOnlyMany]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  hostPath:
+    path: /absolute/path/to/codex-home
+    type: Directory
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: glass-agent-codex-home
+spec:
+  accessModes: [ReadOnlyMany]
+  storageClassName: ""
+  volumeName: glass-agent-codex-home
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: glass-agent-codex-binary
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes: [ReadOnlyMany]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  hostPath:
+    # This directory must contain an executable file named "codex".
+    path: /absolute/path/to/codex-binary-directory
+    type: Directory
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: glass-agent-codex-binary
+spec:
+  accessModes: [ReadOnlyMany]
+  storageClassName: ""
+  volumeName: glass-agent-codex-binary
+  resources:
+    requests:
+      storage: 1Gi
